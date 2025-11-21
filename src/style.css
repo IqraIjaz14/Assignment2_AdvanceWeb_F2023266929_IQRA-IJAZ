@@ -1,0 +1,361 @@
+/* =========================
+   Base Reset & Font
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f5f7fa;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================
+   Navbar
+========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(90deg, #171f32, #1e293b); /* Dark + navy gradient */
+  padding: 18px 10%;
+  color: white;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  border-radius: 0 0 12px 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.navbar .logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  color: #fbbf24;
+}
+
+.navbar a {
+  margin-left: 25px;
+  font-weight: 500;
+  transition: color 0.3s;
+  color: white;
+}
+
+.navbar a:hover {
+  color: #fbbf24; /* Highlight color */
+}
+
+/* =========================
+   Hero / Header
+========================= */
+.hero {
+  position: relative;
+  background: url('https://source.unsplash.com/1600x700/?pakistan,travel') center/cover no-repeat;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.55); /* dark overlay */
+}
+
+.hero-overlay {
+  position: relative;
+  color: white;
+  text-align: center;
+  max-width: 800px;
+  z-index: 1;
+  padding: 20px;
+}
+
+.hero-overlay h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.hero-overlay p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #e0e7ff;
+}
+
+.hero-overlay .btn {
+  padding: 14px 30px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+  color: white;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.hero-overlay .btn:hover {
+  background: linear-gradient(90deg, #fbbf24, #f59e0b);
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+/* =========================
+   Showcase / Cards
+========================= */
+.showcase-grid, .features-grid, .about-grid, .team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 25px;
+  margin-top: 30px;
+}
+
+.card, .feature-card, .about-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+  transition: transform 0.3s, box-shadow 0.3s;
+  position: relative;
+}
+
+.card:hover, .feature-card:hover, .about-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(30, 58, 138, 0.75);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+  text-align: center;
+  padding: 15px;
+}
+
+.card:hover .card-overlay {
+  opacity: 1;
+}
+
+/* =========================
+   Counts 
+========================= */
+.counts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  margin: 50px 0;
+}
+
+.count-card {
+  background: linear-gradient(90deg, #1e3a8a, #3b82f6);
+  color: white;
+  text-align: center;
+  padding: 35px 20px;
+  border-radius: 12px;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.count-card h3 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.count-card p {
+  margin-top: 10px;
+  font-size: 1.2rem;
+}
+
+/* =========================
+   Features Cards
+========================= */
+.feature-card .icon {
+  font-size: 2.5rem;
+  color: #1e3a8a;
+  margin-bottom: 15px;
+}
+
+.feature-card h3 {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.feature-card p {
+  color: #555;
+}
+
+/* =========================
+   About Page
+========================= */
+.about-page .about-hero h1 {
+  font-size: 3rem;
+  background-color: rgba(30, 58, 138, 0.7);
+  padding: 25px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+.about-card {
+  background: linear-gradient(135deg, #e0e7ff, #dbeafe);
+  padding: 25px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+}
+
+.about-card h3 {
+  margin-bottom: 12px;
+  color: #1e3a8a;
+  font-weight: 600;
+}
+
+.about-card p {
+  color: #333;
+  font-size: 1rem;
+}
+
+/* Team Section */
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-top: 30px;
+}
+
+/* =========================
+   Contact Form
+========================= */
+.contact-form {
+  background: white;
+  padding: 35px 25px;
+  max-width: 650px;
+  margin: 50px auto;
+  border-radius: 12px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.12);
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 22px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: #1e3a8a;
+  box-shadow: 0 0 6px rgba(30,58,138,0.4);
+  outline: none;
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+  background: linear-gradient(90deg, #0f172a, #1e293b);
+  color: white;
+  padding: 35px 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  border-radius: 12px 12px 0 0;
+}
+
+footer p {
+  font-weight: 500;
+}
+
+footer a {
+  color: white;
+  margin-left: 15px;
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #fbbf24;
+}
+
+/* =========================
+   Buttons
+========================= */
+.btn {
+  padding: 12px 25px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #3b82f6, #2563eb);
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  transform: translateY(-2px);
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+  .hero-overlay h1 {
+    font-size: 2.2rem;
+  }
+  .hero-overlay p {
+    font-size: 1rem;
+  }
+  .navbar {
+    flex-direction: column;
+  }
+  .navbar a {
+    margin: 10px 0;
+  }
+}
+
+
+
+
+
+
+
+
+
